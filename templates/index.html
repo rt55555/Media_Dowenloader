@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YTDL — YouTube Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <span class="logo-text">YTDL</span>
+      <span class="logo-tag">v2</span>
+    </div>
+    <nav class="header-nav">
+      <button class="theme-btn" id="themeBtn" title="Toggle theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">Powered by yt-dlp</div>
+      <h1 class="hero-title">Download<br/><span class="hero-accent">Anything.</span></h1>
+      <p class="hero-sub">Videos · Playlists · Audio · Clips — no storage, streams direct to you.</p>
+    </div>
+
+    <!-- Paste banner -->
+    <div class="paste-banner hidden" id="pasteBanner">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+      <span id="pasteBannerText">YouTube URL in clipboard</span>
+      <button class="paste-use" id="pasteUseBtn">Use it →</button>
+      <button class="paste-dismiss" id="pasteDismissBtn">✕</button>
+    </div>
+
+    <!-- URL card -->
+    <div class="card url-card" id="dropZone">
+      <div class="drop-overlay hidden" id="dropHint">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Drop URL here
+      </div>
+      <div class="url-row">
+        <div class="url-wrap">
+          <svg class="url-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="url" id="urlInput" placeholder="https://youtube.com/watch?v=..." autocomplete="off" spellcheck="false" />
+          <button class="url-clear hidden" id="clearBtn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <button class="btn-analyze" id="analyzeBtn">
+          <span class="btn-label">Analyze</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </div>
+      <div class="url-tags">
+        <span class="utag">Videos</span>
+        <span class="utag">Playlists</span>
+        <span class="utag">Shorts</span>
+        <span class="udrag">· drag a link from browser</span>
+      </div>
+    </div>
+
+    <!-- Error banner -->
+    <div class="alert hidden" id="errorBanner">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorText">Something went wrong.</span>
+      <button class="alert-close" id="errorClose">✕</button>
+    </div>
+
+    <!-- Meta card -->
+    <div class="card meta-card hidden" id="metaSection">
+      <div class="meta-layout">
+        <div class="thumb-wrap">
+          <img id="metaThumb" src="" alt="" />
+          <span class="dur-badge" id="metaDuration"></span>
+        </div>
+        <div class="meta-info">
+          <div class="meta-top">
+            <span class="type-chip" id="typeBadge">VIDEO</span>
+          </div>
+          <h2 class="meta-title" id="metaTitle"></h2>
+          <div class="meta-rows">
+            <span class="meta-row" id="metaUploader"></span>
+            <span class="meta-row" id="metaViews"></span>
+            <span class="meta-row" id="metaCount"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playlist list -->
+      <div class="playlist-wrap hidden" id="playlistBlock">
+        <div class="section-label">Playlist contents</div>
+        <div class="playlist-list" id="playlistScroll"></div>
+      </div>
+
+      <!-- Options -->
+      <div class="options-row">
+        <div class="opt-group">
+          <div class="opt-label">Format</div>
+          <div class="pill-row">
+            <button class="pill active" data-value="mp4">MP4</button>
+            <button class="pill" data-value="mp3">MP3</button>
+          </div>
+        </div>
+        <div class="opt-group" id="qualityGroup">
+          <div class="opt-label">Quality</div>
+          <select class="sel" id="qualitySelect">
+            <option value="360p">360p</option>
+            <option value="480p">480p</option>
+            <option value="720p" selected>720p HD</option>
+            <option value="1080p">1080p Full HD</option>
+            <option value="1440p">1440p 2K</option>
+            <option value="2160p">2160p 4K</option>
+            <option value="best">Best available</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Trim/Clip -->
+      <div class="trim-block">
+        <button class="trim-toggle" id="trimToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          Trim / Clip
+          <svg class="trim-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="trim-panel hidden" id="trimPanel">
+          <div class="trim-note">Leave blank to skip trimming. Format: <code>MM:SS</code> or <code>HH:MM:SS</code></div>
+          <div class="trim-inputs">
+            <div class="trim-field">
+              <label class="trim-label">Start time</label>
+              <input class="trim-input" type="text" id="trimStart" placeholder="e.g. 01:30" />
+            </div>
+            <div class="trim-sep">→</div>
+            <div class="trim-field">
+              <label class="trim-label">End time</label>
+              <input class="trim-input" type="text" id="trimEnd" placeholder="e.g. 03:00" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-download" id="downloadBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="downloadBtnText">Download</span>
+      </button>
+    </div>
+
+    <!-- Progress card -->
+    <div class="card progress-card hidden" id="progressSection">
+      <div class="prog-header">
+        <div class="prog-steps">
+          <span class="pstep active" id="step1">Queue</span>
+          <span class="pstep-arrow">›</span>
+          <span class="pstep" id="step2">Download</span>
+          <span class="pstep-arrow">›</span>
+          <span class="pstep" id="step3">Process</span>
+          <span class="pstep-arrow">›</span>
+          <span class="pstep" id="step4">Done</span>
+        </div>
+        <button class="btn-cancel" id="cancelBtn">Cancel</button>
+      </div>
+
+      <div class="prog-bar-wrap">
+        <div class="prog-bar">
+          <div class="prog-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <span class="prog-pct" id="progressNum">0%</span>
+      </div>
+
+      <div class="prog-stats">
+        <span class="prog-msg" id="progressMsg">Starting…</span>
+        <div class="prog-meta">
+          <span class="prog-speed hidden" id="speedBadge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span id="speedVal">—</span>
+          </span>
+          <span class="prog-eta hidden" id="etaBadge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ETA <span id="etaVal">—</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Done card -->
+    <div class="card done-card hidden" id="doneSection">
+      <div class="done-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="done-body">
+        <div class="done-label">Ready to save</div>
+        <div class="done-file" id="doneFile"></div>
+      </div>
+      <div class="done-actions">
+        <a class="btn-save" id="saveLink" href="#">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Save file
+        </a>
+        <button class="btn-new" id="newBtn">New download</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Powered by yt-dlp · Personal use only · Files are never stored</span>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
